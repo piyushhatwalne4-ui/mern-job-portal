@@ -1,0 +1,44 @@
+import { useEffect, useState } from "react";
+
+function ComponentName() {
+  const [role, setRole] =  useState(localStorage.getItem("role"));
+/* useEffect(() => {
+      const interval = setInterval(() => {
+        setRole(localStorage.getItem("role"));
+      }, 200);
+  
+      return () => clearInterval(interval);
+   }, []);*/
+
+//eventlistner agr pass kiya hai to logout se
+ useEffect(() => {
+  const updateRole = () => {
+    setRole(localStorage.getItem("role"));
+  };
+
+  window.addEventListener("roleChanged", updateRole);
+
+  return () => {
+    window.removeEventListener("roleChanged", updateRole);
+  };
+}, []);*/
+
+   return (
+    <>
+      {role === "admin" && (
+        <div>Admin UI Here</div>
+      )}
+
+      {role === "user" && (
+        <div>User UI Here</div>
+      )}
+
+      {!role && (
+        <div>Public UI Here</div>
+      )}
+    </>
+  );
+}
+
+export default ComponentName;
+

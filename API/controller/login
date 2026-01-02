@@ -1,0 +1,152 @@
+import jwt from "jsonwebtoken";
+import bcrypt from "bcryptjs";
+import userSchemaModel from "../models/user.model.js";
+
+const JWT_SECRET = "MY_SUPER_SECRET_KEY";   // put in .env in real project
+
+export const login = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    // 1. Find user by email
+    const user = await userSchemaModel.findOne({ email, status: 1 });
+
+    if (!user) {
+      return res.status(200).json({
+        status: false,
+        msg: "Invalid email or password"
+      });
+      
+}
+
+import './Login.css';
+import { useState } from 'react';
+import axios from 'axios';
+import { __userapiurl } from '../../ApiUrl';
+import { useNavigate } from 'react-router-dom';
+
+function Login() {
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [output, setOutput] = useState("");
+  const navigate = useNavigate();
+
+  const handleSubmit = async () => {
+    try {
+      const res = await axios.post(__userapiurl + "login", {
+        email,
+        password
+      });
+
+      if (res.data.status === false) {
+        setOutput(res.data.msg);
+        return;
+      }
+
+      const user = res.data.user;
+
+      // ✅ Save only safe data
+      localStorage.setItem("token", res.data.token);
+      localStorage.setItem("_id", user.id);
+      localStorage.setItem("name", user.name);
+      localStorage.setItem("email", user.email);
+      localStorage.setItem("role", user.role);
+      localStorage.setItem("city", user.city || "");
+      localStorage.setItem("mobile", user.mobile || "");
+
+      // ❌ DO NOT store password ever
+      // localStorage.setItem("password", user.password);  ❌ Removed
+
+      // Redirect by role
+      if (user.role === "user") {
+        navigate("/user");
+      } else if (user.role === "admin") {
+        navigate("/admin");
+      }
+
+    } catch (error) {
+      console.log(error);
+      setOutput("Login failed. Please try again.");
+    }
+  };
+
+  return (
+    <>
+      <section className="container py-5">
+        <div className="col-lg-6 m-auto">
+          <h1 className="h1 text-center">Login</h1>
+
+          <p className="text-danger text-center">{output}</p>
+
+          <div className="card p-4 shadow">
+            <div className="form-group mb-3">
+              <label>Email</label>
+              <input
+                type="email"
+                className="form-control"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+              />
+            </div>
+
+            <div className="form-group mb-3">
+              <label>Password</label>
+              <input
+                type="password"
+                className="form-control"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+              />
+            </div>
+
+            <button onClick={handleSubmit} className="btn btn-dark w-100">
+              Login
+            </button>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export default Login;
+
+
+    // 2. Compare password
+    const isMatch = await bcrypt.compare(password, user.password);
+
+    if (!isMatch) {
+      return res.status(200).json({
+        status: false,
+        msg: "Invalid email or password"
+      });
+    }
+
+    // 3. Create JWT token
+    const token = jwt.sign(
+      { id: user._id, email: user.email, role: user.role },
+      JWT_SECRET,
+      { expiresIn: "1d" }
+    );
+
+    // 4. Send safe user data
+    res.status(200).json({
+      status: true,
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        city: user.city,
+        mobile: user.mobile
+      }
+    });
+
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ status: false, msg: "Server error" });
+  }
+};
+

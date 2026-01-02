@@ -1,0 +1,18 @@
+Admin Panel – Job Posting (Overall Flow)
+Add Job
+
+Manage Job : View All Jobs/Delete Job/Activate/ Deactivate Job
+
+Edit Job
+
+Job Fields (Simple & Practical)
+{
+  title,
+  company,
+  location,
+  experience,
+  salary,
+  jobType,      // Full-time / Part-time / Internship
+  description,
+  skills,
+}

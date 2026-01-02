@@ -1,0 +1,9 @@
+hooks: In react class component to handle the component react component life cycle is used  it is very difficult handle data by using this approch which was replaced by function component approch as compared to class is easy to manage this approch.o handle this componet speciaaly design hook function is used . 
+eg: useSate,useEffect,useNavgiate....
+
+States and Props : To manage Data at component level states and props are used.
+
+state : It is a storage this is used to store a data at component level,In case of react class base component state is instance of react component class,while in case of react function component it will be managed by using useSate hook.
+
+props: it is mechanism to tranfer Data from one component to another component.In this approch props are passed as attribute to the component tag which will be recived in function component as a argument.It is neccessary to maintain relationship b/w component to maintains the props.
+

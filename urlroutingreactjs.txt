@@ -1,0 +1,28 @@
+1.create all the components which are needed for url routing.
+
+2.install module react-router-dom which is used to load BrowserRouter  component
+
+React-router-dom : It is a modules which gives various functionality.which is used to implement url routing mechanism at application level.
+
+-> move to Index.js
+   Eg: import { BrowserRouter } from 'react-router-dom';
+   ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);
+
+-> move to navigation component of your app and url routing to your app by using link component. 
+  Eg:import { Link } from 'react-router-dom';
+    <a><Link to="/">Home</Link></a>
+
+  
+-> move to app.js with the Routes , route implement url routing and load the compnents as per requirment.
+Eg:
+import { Routes,Route } from 'react-router-dom';
+    <Routes>
+      <Route path="/" element ={<Content />} ></Route>
+      <Route path="/about" element ={<About />} ></Route>
+    </Routes>
+
